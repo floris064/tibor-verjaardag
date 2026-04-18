@@ -9,25 +9,28 @@
 body{background:#0d0d0d;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;}
 .screen{display:none;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:3rem 1.5rem;width:100%;max-width:680px;margin:0 auto;text-align:center;}
 .screen.active{display:flex;}
-h1{font-size:clamp(28px,6vw,44px);font-weight:500;color:#fff;margin-bottom:1rem;line-height:1.2;}
+h1{font-size:clamp(26px,6vw,44px);font-weight:500;color:#fff;margin-bottom:1rem;line-height:1.2;}
 .sub{font-size:16px;color:rgba(255,255,255,0.5);max-width:400px;line-height:1.7;margin-bottom:2.5rem;}
 .badge{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:1.2rem;}
-.btn{font-size:15px;padding:14px 40px;border-radius:100px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.07);color:#fff;cursor:pointer;}
+.btn{font-size:15px;padding:14px 40px;border-radius:100px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.07);color:#fff;cursor:pointer;transition:all 0.15s;}
+.btn:hover{background:rgba(255,255,255,0.14);border-color:rgba(255,255,255,0.4);}
+.btn:active{transform:scale(0.97);}
 .cards{display:flex;gap:16px;width:100%;max-width:600px;margin-bottom:2rem;}
 @media(max-width:520px){.cards{flex-direction:column;}}
 .card{flex:1;border:1px solid rgba(255,255,255,0.1);border-radius:16px;background:rgba(255,255,255,0.04);cursor:pointer;transition:all 0.2s;overflow:hidden;display:flex;flex-direction:column;}
-.card:hover{border-color:rgba(255,255,255,0.3);transform:translateY(-4px);}
-.card-img{width:100%;height:130px;object-fit:cover;}
-.card-logo{width:100%;height:72px;background:#111;display:flex;align-items:center;justify-content:center;}
-.card-logo img{height:50px;object-fit:contain;}
+.card:hover{border-color:rgba(255,255,255,0.3);background:rgba(255,255,255,0.08);transform:translateY(-4px);}
+.card:active{transform:scale(0.97);}
+.card-banner{width:100%;height:130px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
 .card-body{padding:16px 14px;text-align:left;}
 .card-title{font-size:15px;font-weight:500;color:#fff;margin-bottom:6px;}
 .card-desc{font-size:13px;color:rgba(255,255,255,0.4);line-height:1.5;}
-.random-btn{font-size:13px;color:rgba(255,255,255,0.3);background:none;border:none;cursor:pointer;padding:8px;text-decoration:underline;}
-.result-banner{width:100%;max-width:520px;height:200px;object-fit:cover;border-radius:14px;margin-bottom:2rem;}
-.back-btn{font-size:13px;color:rgba(255,255,255,0.25);background:none;border:none;cursor:pointer;margin-top:1.5rem;text-decoration:underline;}
+.random-btn{font-size:13px;color:rgba(255,255,255,0.3);background:none;border:none;cursor:pointer;padding:8px;text-decoration:underline;text-underline-offset:3px;}
+.random-btn:hover{color:rgba(255,255,255,0.6);}
+.result-visual{width:100%;max-width:520px;height:180px;border-radius:14px;margin-bottom:2rem;display:flex;align-items:center;justify-content:center;}
+.back-btn{font-size:13px;color:rgba(255,255,255,0.25);background:none;border:none;cursor:pointer;margin-top:1.5rem;text-decoration:underline;text-underline-offset:3px;}
+.back-btn:hover{color:rgba(255,255,255,0.5);}
 @keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
-@keyframes pop{0%{opacity:0;transform:scale(0.75);}100%{opacity:1;transform:scale(1);}}
+@keyframes pop{0%{opacity:0;transform:scale(0.75);}80%{transform:scale(1.04);}100%{opacity:1;transform:scale(1);}}
 .s1 .badge,.s1 h1,.s1 .sub,.s1 .btn{opacity:0;}
 .s1.active .badge{animation:fadeUp 0.5s 0.15s ease both;}
 .s1.active h1{animation:fadeUp 0.5s 0.35s ease both;}
@@ -37,8 +40,8 @@ h1{font-size:clamp(28px,6vw,44px);font-weight:500;color:#fff;margin-bottom:1rem;
 .s2.active .sub{animation:fadeUp 0.4s 0.1s ease both;}
 .s2.active .cards{animation:fadeUp 0.4s 0.25s ease both;}
 .s2.active .random-btn{animation:fadeUp 0.4s 0.45s ease both;}
-.s3 .result-banner,.s3 h1,.s3 .sub,.s3 .btn,.s3 .back-btn{opacity:0;}
-.s3.active .result-banner{animation:pop 0.5s 0.15s ease both;}
+.s3 .result-visual,.s3 h1,.s3 .sub,.s3 .btn,.s3 .back-btn{opacity:0;}
+.s3.active .result-visual{animation:pop 0.5s 0.15s ease both;}
 .s3.active h1{animation:fadeUp 0.4s 0.5s ease both;}
 .s3.active .sub{animation:fadeUp 0.4s 0.7s ease both;}
 .s3.active .btn{animation:fadeUp 0.4s 0.9s ease both;}
@@ -48,7 +51,7 @@ h1{font-size:clamp(28px,6vw,44px);font-weight:500;color:#fff;margin-bottom:1rem;
 <body>
 <div id="s1" class="screen s1 active">
   <div class="badge">van Floris</div>
-  <h1>Happy Birthday Tibor</h1>
+  <h1>Happy Birthday<br>Tibor</h1>
   <p class="sub">Aangezien het leuker is om bier bij een gelegenheid te drinken, heb ik twee keuzes voor je gemaakt.</p>
   <button class="btn" onclick="goTo('s2')">Klik verder &rarr;</button>
 </div>
@@ -56,37 +59,71 @@ h1{font-size:clamp(28px,6vw,44px);font-weight:500;color:#fff;margin-bottom:1rem;
   <p class="sub">Jij mag kiezen wat we gaan doen</p>
   <div class="cards">
     <div class="card" onclick="choose('bmg')">
-      <img class="card-img" src="stadion.jpg" alt="Borussia-Park">
-      <div class="card-logo"><img src="logo.png" alt="BMG"></div>
+      <div class="card-banner" style="background:#0a0a0a;">
+        <svg width="100%" height="130" viewBox="0 0 280 130" xmlns="http://www.w3.org/2000/svg">
+          <rect width="280" height="130" fill="#0a0a0a"/>
+          <rect width="280" height="130" fill="url(#grid)" opacity="0.08"/>
+          <defs>
+            <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#4ade80" stroke-width="0.5"/>
+            </pattern>
+          </defs>
+          <polygon points="140,8 240,65 140,122 40,65" fill="none" stroke="#fff" stroke-width="2.5"/>
+          <polygon points="140,18 225,65 140,112 55,65" fill="none" stroke="#fff" stroke-width="1.5"/>
+          <ellipse cx="140" cy="65" rx="32" ry="32" fill="#111" stroke="#fff" stroke-width="2"/>
+          <text x="140" y="73" text-anchor="middle" fill="#fff" font-size="28" font-weight="700" font-family="serif">B</text>
+          <rect x="55" y="58" width="30" height="14" fill="#111" stroke="#fff" stroke-width="1"/>
+          <rect x="195" y="58" width="30" height="14" fill="#111" stroke="#fff" stroke-width="1"/>
+        </svg>
+      </div>
       <div class="card-body">
         <div class="card-title">Bundesliga in Duitsland</div>
-        <div class="card-desc">Borussia-Park, Monchengladbach - echte sfeer, staantribune, bier voor 3 euro</div>
+        <div class="card-desc">Borussia-Park, M&ouml;nchengladbach &mdash; echte sfeer, staantribune, bier voor 3 euro</div>
       </div>
     </div>
     <div class="card" onclick="choose('darts')">
-      <img class="card-img" src="darts.jpg" alt="PDC Darts">
-      <div class="card-logo" style="background:#1a0000;">
-        <svg width="90" height="44" viewBox="0 0 120 48"><text x="60" y="35" text-anchor="middle" font-size="30" font-weight="700" fill="#fff" font-family="sans-serif">PDC</text></svg>
+      <div class="card-banner" style="background:#1a0000;">
+        <svg width="100%" height="130" viewBox="0 0 280 130" xmlns="http://www.w3.org/2000/svg">
+          <rect width="280" height="130" fill="#1a0000"/>
+          <circle cx="140" cy="65" r="56" fill="#c0392b"/>
+          <circle cx="140" cy="65" r="44" fill="#fff"/>
+          <circle cx="140" cy="65" r="33" fill="#c0392b"/>
+          <circle cx="140" cy="65" r="22" fill="#fff"/>
+          <circle cx="140" cy="65" r="11" fill="#c0392b"/>
+          <circle cx="140" cy="65" r="5" fill="#111"/>
+          <line x1="190" y1="15" x2="140" y2="65" stroke="#eee" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="191" cy="14" r="4" fill="#eee"/>
+          <line x1="175" y1="30" x2="140" y2="65" stroke="#ccc" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="176" cy="29" r="3.5" fill="#ccc"/>
+          <text x="220" y="110" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="13" font-weight="700" font-family="sans-serif">PDC</text>
+        </svg>
       </div>
       <div class="card-body">
         <div class="card-title">Darts event in Nederland</div>
-        <div class="card-desc">World Series Finals of Dutch Darts Championship - kostuum verplicht</div>
+        <div class="card-desc">World Series Finals of Dutch Darts Championship &mdash; kostuum verplicht</div>
       </div>
     </div>
   </div>
   <button class="random-btn" onclick="randomPick()">Kun je niet kiezen? Laat het lot beslissen &rarr;</button>
 </div>
 <div id="s3" class="screen s3">
-  <img class="result-banner" id="result-img" src="" alt="">
+  <div class="result-visual" id="result-visual"></div>
   <h1 id="result-title"></h1>
   <p class="sub" id="result-sub"></p>
   <button class="btn" id="result-btn">Tickets checken</button>
   <button class="back-btn" onclick="goTo('s2')">&larr; toch andere keuze</button>
 </div>
 <script>
-var cfg={bmg:{img:'stadion.jpg',title:'Bundesliga it is.',sub:'Borussia-Park, Monchengladbach. Floris regelt de tickets.',link:'https://www.borussia.de/tickets'},darts:{img:'darts.jpg',title:'Pijltjes gooien.',sub:'World Series of Darts Finals. Floris regelt de kaartjes. Kostuum: jouw verantwoordelijkheid.',link:'https://www.pdc.tv/events'}};
+var visuals={
+bmg:'<svg width="100%" height="180" viewBox="0 0 520 180" xmlns="http://www.w3.org/2000/svg"><rect width="520" height="180" fill="#0a0a0a" rx="14"/><defs><pattern id="g2" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="#4ade80" stroke-width="0.4"/></pattern></defs><rect width="520" height="180" fill="url(#g2)" opacity="0.1" rx="14"/><polygon points="260,12 420,90 260,168 100,90" fill="none" stroke="#fff" stroke-width="3"/><polygon points="260,28 390,90 260,152 130,90" fill="none" stroke="#fff" stroke-width="2"/><ellipse cx="260" cy="90" rx="40" ry="40" fill="#111" stroke="#fff" stroke-width="2.5"/><text x="260" y="102" text-anchor="middle" fill="#fff" font-size="36" font-weight="700" font-family="serif">B</text><rect x="100" y="80" width="36" height="20" fill="#111" stroke="#fff" stroke-width="1.5"/><rect x="384" y="80" width="36" height="20" fill="#111" stroke="#fff" stroke-width="1.5"/></svg>',
+darts:'<svg width="100%" height="180" viewBox="0 0 520 180" xmlns="http://www.w3.org/2000/svg"><rect width="520" height="180" fill="#1a0000" rx="14"/><circle cx="260" cy="90" r="80" fill="#c0392b"/><circle cx="260" cy="90" r="63" fill="#fff"/><circle cx="260" cy="90" r="46" fill="#c0392b"/><circle cx="260" cy="90" r="30" fill="#fff"/><circle cx="260" cy="90" r="14" fill="#c0392b"/><circle cx="260" cy="90" r="6" fill="#111"/><line x1="340" y1="20" x2="260" y2="90" stroke="#eee" stroke-width="4" stroke-linecap="round"/><circle cx="341" cy="19" r="5" fill="#eee"/><line x1="318" y1="42" x2="260" y2="90" stroke="#ccc" stroke-width="3.5" stroke-linecap="round"/><circle cx="319" cy="41" r="4.5" fill="#ccc"/><text x="420" y="105" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="18" font-weight="700" font-family="sans-serif">PDC</text></svg>'
+};
+var cfg={
+bmg:{title:'Bundesliga it is.',sub:'Borussia-Park, Monchengladbach. Floris regelt de tickets.',link:'https://www.borussia.de/tickets'},
+darts:{title:'Pijltjes gooien.',sub:'World Series of Darts Finals. Floris regelt de kaartjes. Kostuum: jouw verantwoordelijkheid.',link:'https://www.pdc.tv/events'}
+};
 function goTo(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});document.getElementById(id).classList.add('active');}
-function choose(t){var c=cfg[t];document.getElementById('result-img').src=c.img;document.getElementById('result-title').textContent=c.title;document.getElementById('result-sub').textContent=c.sub;document.getElementById('result-btn').onclick=function(){window.open(c.link,'_blank');};goTo('s3');}
+function choose(t){var c=cfg[t];document.getElementById('result-visual').innerHTML=visuals[t];document.getElementById('result-title').textContent=c.title;document.getElementById('result-sub').textContent=c.sub;document.getElementById('result-btn').onclick=function(){window.open(c.link,'_blank');};goTo('s3');}
 function randomPick(){var o=['bmg','darts'],cards=document.querySelectorAll('.card'),i=0;var iv=setInterval(function(){cards.forEach(function(c){c.style.opacity='0.2';});cards[i%2].style.opacity='1';i++;},100);setTimeout(function(){clearInterval(iv);cards.forEach(function(c){c.style.opacity='1';});choose(o[Math.floor(Math.random()*2)]);},1600);}
 </script>
 </body>
